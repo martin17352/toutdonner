@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0D0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ToutDonner">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<title>#ToutDonner · Sport</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bordeaux:#6B1C2A; --bordeaux-dark:#4A1019; --rouge:#C0192A;
+  --copper:#B87333; --copper-light:#D4956A; --copper-bright:#E8A855;
+  --noir:#0D0D0D; --noir-card:#141414; --noir-soft:#1A1A1A;
+  --blanc:#F5EEE6; --blanc-dim:#C8B8A8;
+  --gold:#FFD700; --silver:#C0C0C0; --bronze:#CD7F32;
+  --xp-bronze: linear-gradient(90deg,#CD7F32,#E8A855);
+  --xp-silver: linear-gradient(90deg,#8a8a8a,#C0C0C0,#e0e0e0);
+  --xp-gold: linear-gradient(90deg,#B8860B,#FFD700,#FFF176);
+  --xp-elite: linear-gradient(90deg,#6B1C2A,#C0192A,#E8A855,#C0192A);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{background:#0D0D0D !important;color-scheme:dark;}
+body{background:#0D0D0D !important;color:var(--blanc);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;max-width:430px;margin:0 auto;-webkit-text-size-adjust:100%;}
+input,select,textarea{color-scheme:dark;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");pointer-events:none;z-index:100;opacity:0.22;}
+.stripe-bg{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 38px,rgba(107,28,42,0.14) 38px,rgba(107,28,42,0.14) 40px);pointer-events:none;z-index:0;opacity:0.5;max-width:430px;}
+.main-scroll{position:relative;z-index:1;height:100vh;overflow-y:auto;scrollbar-width:none;padding-bottom:140px;}
+.main-scroll::-webkit-scrollbar{display:none;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,rgba(13,13,13,0.99) 70%,transparent);}
+.nav-left{display:flex;align-items:center;gap:9px;}
+.srfc-crest{width:26px;height:26px;flex-shrink:0;opacity:0.9;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:0.95rem;font-weight:700;color:var(--copper-bright);letter-spacing:0.06em;line-height:1.1;}
+.nav-logo .hashtag{color:var(--rouge);font-style:italic;}
+.nav-logo span{color:var(--blanc-dim);font-weight:300;font-size:0.6rem;display:block;letter-spacing:0.18em;text-transform:uppercase;}
+.nav-right{display:flex;align-items:center;gap:7px;}
+.nav-date{font-size:0.6rem;color:var(--blanc-dim);letter-spacing:0.08em;text-transform:uppercase;}
+.nav-profile-btn{width:28px;height:28px;background:var(--bordeaux);border-radius:50%;border:1.5px solid rgba(184,115,51,0.4);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:var(--copper-bright);cursor:pointer;font-family:'Playfair Display',serif;transition:border-color 0.2s;flex-shrink:0;}
+.nav-profile-btn:hover{border-color:var(--copper-bright);}
+
+/* XP BAR GLOBALE — sous la nav */
+.xp-global-bar{padding:0 20px 10px;position:sticky;top:58px;z-index:49;background:linear-gradient(to bottom,rgba(13,13,13,0.97),transparent 100%);}
+.xp-strip{display:flex;align-items:center;gap:8px;}
+.xp-season-badge{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:100px;font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;border:1px solid;}
+.xp-season-badge.bronze{background:rgba(205,127,50,0.15);border-color:rgba(205,127,50,0.5);color:#E8A855;}
+.xp-season-badge.silver{background:rgba(192,192,192,0.1);border-color:rgba(192,192,192,0.4);color:#D0D0D0;}
+.xp-season-badge.gold{background:rgba(255,215,0,0.12);border-color:rgba(255,215,0,0.5);color:#FFD700;}
+.xp-season-badge.elite{background:rgba(192,25,42,0.15);border-color:rgba(192,25,42,0.5);color:var(--copper-bright);}
+.xp-season-badge .medal{font-size:0.85rem;}
+.xp-bar-wrap{flex:1;display:flex;flex-direction:column;gap:2px;}
+.xp-bar-top{display:flex;justify-content:space-between;align-items:baseline;}
+.xp-level-label{font-size:0.58rem;color:var(--blanc-dim);text-transform:uppercase;letter-spacing:0.08em;}
+.xp-points{font-size:0.6rem;color:var(--copper-light);}
+.xp-bar-bg{height:5px;background:rgba(255,255,255,0.08);border-radius:100px;overflow:hidden;}
+.xp-bar-fill{height:100%;border-radius:100px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1);position:relative;}
+.xp-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.3) 50%,transparent 100%);animation:shimmer 2s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+
+/* HERO */
+.hero{padding:10px 20px 18px;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-dark));border:1px solid rgba(184,115,51,0.3);border-radius:100px;padding:4px 11px;font-size:0.61rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--copper-light);margin-bottom:11px;}
+.hero-badge::before{content:'';width:5px;height:5px;background:var(--copper-bright);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.7);}}
+.hero h1{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;line-height:1.05;margin-bottom:5px;}
+.hero h1 em{font-style:italic;color:var(--copper-bright);display:block;}
+.hero-sub{color:var(--blanc-dim);font-size:0.76rem;font-weight:300;letter-spacing:0.04em;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:20px;padding:0 20px;}
+.stat-card{background:var(--noir-card);border:1px solid rgba(184,115,51,0.12);border-radius:13px;padding:12px 9px;text-align:center;position:relative;overflow:hidden;transition:border-color 0.2s;}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rouge),transparent);opacity:0;transition:opacity 0.2s;}
+.stat-card:hover::after{opacity:1;}
+.stat-card:hover{border-color:rgba(192,25,42,0.35);}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--copper-bright);line-height:1;margin-bottom:2px;}
+.stat-label{font-size:0.56rem;color:var(--blanc-dim);text-transform:uppercase;letter-spacing:0.1em;}
+
+/* SECTIONS */
+.section{padding:0 20px;margin-bottom:22px;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;}
+.section-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:7px;}
+.section-title .icon{width:24px;height:24px;background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-dark));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+.see-all{font-size:0.6rem;color:var(--copper);text-transform:uppercase;letter-spacing:0.1em;cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;}
+
+/* WEEK STRIP */
+.week-strip{display:flex;gap:5px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:none;margin-bottom:11px;}
+.week-strip::-webkit-scrollbar{display:none;}
+.day-chip{flex-shrink:0;width:37px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 3px;border-radius:10px;cursor:pointer;transition:background 0.15s;border:1px solid transparent;}
+.day-chip.today{background:linear-gradient(135deg,var(--bordeaux),var(--bordeaux-dark));border-color:rgba(184,115,51,0.4);}
+.day-chip.done-day{border-color:rgba(184,115,51,0.2);}
+.day-name{font-size:0.54rem;color:var(--blanc-dim);text-transform:uppercase;letter-spacing:0.05em;}
+.day-num{font-family:'Playfair Display',serif;font-size:0.88rem;font-weight:700;color:var(--blanc);}
+.day-dot{width:4px;height:4px;border-radius:50%;background:var(--copper);opacity:0;}
+.day-chip.done-day .day-dot{opacity:1;}
+.day-chip.today .day-dot{background:var(--copper-bright);opacity:1;}
+
+/* TRAINING CARDS */
+.training-card{background:var(--noir-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden;margin-bottom:9px;}
+.training-header{padding:12px 14px 9px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.05);}
+.training-header-left{flex:1;}
+.training-day{font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;}
+.training-time{font-size:0.62rem;color:var(--copper-light);margin-top:1px;}
+.training-header-right{display:flex;align-items:center;gap:6px;}
+.training-type{font-size:0.56rem;text-transform:uppercase;letter-spacing:0.09em;padding:3px 8px;border-radius:100px;font-weight:600;}
+.type-cardio{background:rgba(107,28,42,0.5);color:var(--copper-light);border:1px solid rgba(107,28,42,0.8);}
+.type-force{background:rgba(26,26,26,0.8);color:#9B9B9B;border:1px solid rgba(255,255,255,0.1);}
+.type-repos{background:rgba(10,10,10,0.8);color:#666;border:1px solid rgba(255,255,255,0.06);}
+.edit-btn{width:24px;height:24px;background:rgba(184,115,51,0.12);border:1px solid rgba(184,115,51,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.7rem;cursor:pointer;transition:all 0.15s;flex-shrink:0;}
+.edit-btn:hover{background:rgba(184,115,51,0.25);border-color:rgba(184,115,51,0.5);}
+
+.exercise-list{padding:8px 14px;display:flex;flex-direction:column;gap:5px;}
+.exercise-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,0.025);border-radius:9px;cursor:pointer;transition:background 0.15s;gap:8px;}
+.exercise-item:hover{background:rgba(255,255,255,0.05);}
+.exercise-item.done{opacity:0.45;}
+.exercise-item.done .ex-name{text-decoration:line-through;color:var(--blanc-dim);}
+.ex-main{flex:1;}
+.ex-name{font-size:0.78rem;font-weight:500;}
+.ex-detail{font-size:0.65rem;color:var(--copper-light);font-weight:300;}
+.ex-check{width:18px;height:18px;border:1.5px solid rgba(184,115,51,0.3);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:0.62rem;transition:all 0.15s;flex-shrink:0;color:var(--copper-bright);}
+.exercise-item.done .ex-check{background:var(--bordeaux);border-color:var(--bordeaux);}
+
+/* XP MINI dans exercise item quand coché */
+.xp-pop{display:none;font-size:0.58rem;color:var(--copper-bright);font-weight:700;animation:xpPop 0.6s ease forwards;}
+@keyframes xpPop{0%{opacity:0;transform:translateY(0);}50%{opacity:1;transform:translateY(-8px);}100%{opacity:0;transform:translateY(-14px);}}
+
+/* NUTRITION */
+.meal-row{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:9px;}
+.meal-card{background:var(--noir-card);border:1px solid rgba(255,255,255,0.06);border-radius:13px;padding:10px;cursor:pointer;transition:border-color 0.2s;}
+.meal-card:hover{border-color:rgba(184,115,51,0.3);}
+.meal-card.logged{border-color:rgba(107,28,42,0.45);background:rgba(107,28,42,0.07);}
+.meal-time{font-size:0.56rem;color:var(--copper);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.meal-name{font-size:0.78rem;font-weight:500;margin-bottom:2px;}
+.meal-cal{font-size:0.63rem;color:var(--blanc-dim);}
+
+.cal-tracker{background:var(--noir-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:14px;margin-bottom:9px;}
+.cal-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
+.cal-consumed{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--copper-bright);}
+.cal-target{font-size:0.66rem;color:var(--blanc-dim);}
+.cal-bar-bg{height:6px;background:rgba(255,255,255,0.07);border-radius:100px;overflow:hidden;}
+.cal-bar-fill{height:100%;background:linear-gradient(90deg,var(--bordeaux),var(--rouge),var(--copper));border-radius:100px;transition:width 0.6s ease;}
+
+/* RECOVERY */
+.recovery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.rec-card{background:var(--noir-card);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:11px 9px;text-align:center;}
+.rec-icon{font-size:1.2rem;margin-bottom:4px;}
+.rec-val{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--copper-bright);margin-bottom:1px;}
+.rec-label{font-size:0.54rem;color:var(--blanc-dim);text-transform:uppercase;letter-spacing:0.07em;}
+.rec-status{font-size:0.56rem;margin-top:3px;padding:2px 6px;border-radius:100px;display:inline-block;}
+.status-good{background:rgba(34,85,34,0.4);color:#6BC46B;}
+.status-ok{background:rgba(107,28,42,0.3);color:var(--copper-light);}
+
+/* RUN */
+.run-card{background:linear-gradient(135deg,var(--bordeaux-dark) 0%,#1a0a0e 100%);border:1px solid rgba(184,115,51,0.2);border-radius:20px;padding:18px 16px;margin-bottom:11px;text-align:center;position:relative;overflow:hidden;}
+.run-card::before{content:'🏃';position:absolute;right:-8px;bottom:-8px;font-size:4rem;opacity:0.07;}
+.run-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:5px;}
+.run-desc{font-size:0.74rem;color:var(--blanc-dim);margin-bottom:14px;line-height:1.5;}
+.run-btn{background:linear-gradient(135deg,var(--rouge),var(--bordeaux));border:none;color:var(--blanc);font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:0.06em;padding:10px 22px;border-radius:100px;cursor:pointer;text-transform:uppercase;transition:opacity 0.2s;}
+.run-btn:hover{opacity:0.85;}
+
+.program-week{background:var(--noir-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden;margin-bottom:9px;}
+.pw-header{padding:11px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.05);}
+.pw-title{font-family:'Playfair Display',serif;font-size:0.86rem;font-weight:700;}
+.pw-badge{font-size:0.58rem;color:var(--copper-bright);text-transform:uppercase;letter-spacing:0.1em;}
+.pw-sessions{padding:8px 14px;display:flex;flex-direction:column;gap:5px;}
+.session-row{display:flex;align-items:center;gap:9px;padding:8px 9px;background:rgba(255,255,255,0.025);border-radius:9px;}
+.sess-day{width:24px;font-size:0.56rem;color:var(--copper);text-transform:uppercase;letter-spacing:0.05em;flex-shrink:0;}
+.sess-info{flex:1;}
+.sess-name{font-size:0.76rem;font-weight:500;}
+.sess-detail{font-size:0.62rem;color:var(--blanc-dim);}
+.sess-dur{font-size:0.64rem;color:var(--copper-light);}
+
+/* APPLE CARD */
+.apple-card{background:var(--noir-card);border:1px solid rgba(192,25,42,0.2);border-radius:16px;padding:13px;margin-bottom:9px;}
+.apple-header{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.apple-icon{width:32px;height:32px;background:linear-gradient(135deg,#1C1C1E,#2C2C2E);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;border:1px solid rgba(255,255,255,0.1);}
+.apple-title{font-family:'Playfair Display',serif;font-size:0.85rem;font-weight:700;}
+.apple-sub{font-size:0.62rem;color:var(--blanc-dim);}
+.export-list{display:flex;flex-direction:column;gap:5px;}
+.export-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,0.025);border-radius:9px;}
+.export-info{flex:1;}
+.export-name{font-size:0.76rem;font-weight:500;}
+.export-detail{font-size:0.6rem;color:var(--blanc-dim);}
+.export-btn{padding:5px 10px;border-radius:100px;border:1.5px solid rgba(192,25,42,0.5);background:rgba(192,25,42,0.1);color:var(--copper-light);font-size:0.6rem;font-weight:600;text-transform:uppercase;letter-spacing:0.07em;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;white-space:nowrap;}
+.export-btn:hover{background:rgba(192,25,42,0.25);color:var(--blanc);}
+.export-btn.reminder-btn{border-color:rgba(184,115,51,0.5);background:rgba(184,115,51,0.1);}
+.export-btn.reminder-btn:hover{background:rgba(184,115,51,0.25);}
+
+.roazhon-quote{text-align:center;padding:12px 20px;color:var(--blanc-dim);font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;border-top:1px solid rgba(107,28,42,0.25);margin:4px 0 0;}
+.roazhon-quote strong{color:var(--rouge);font-weight:600;}
+
+/* BOTTOM NAV */
+.bottom-nav-wrap{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:50;}
+/* XP bar dans la nav */
+.xp-nav-bar{background:rgba(13,13,13,0.97);border-top:1px solid rgba(107,28,42,0.3);padding:8px 20px 4px;backdrop-filter:blur(20px);}
+.xp-nav-inner{display:flex;align-items:center;gap:8px;}
+.xp-nav-badge{font-size:0.58rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;padding:2px 8px;border-radius:100px;border:1px solid;}
+.xp-nav-badge.bronze{background:rgba(205,127,50,0.15);border-color:rgba(205,127,50,0.4);color:#E8A855;}
+.xp-nav-badge.silver{background:rgba(192,192,192,0.1);border-color:rgba(192,192,192,0.3);color:#C8C8C8;}
+.xp-nav-badge.gold{background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.4);color:#FFD700;}
+.xp-nav-badge.elite{background:rgba(192,25,42,0.15);border-color:rgba(192,25,42,0.4);color:var(--copper-bright);}
+.xp-nav-track{flex:1;height:4px;background:rgba(255,255,255,0.08);border-radius:100px;overflow:hidden;}
+.xp-nav-fill{height:100%;border-radius:100px;transition:width 0.8s cubic-bezier(0.4,0,0.2,1);}
+.xp-nav-fill.bronze{background:var(--xp-bronze);}
+.xp-nav-fill.silver{background:var(--xp-silver);}
+.xp-nav-fill.gold{background:var(--xp-gold);}
+.xp-nav-fill.elite{background:var(--xp-elite);background-size:200%;animation:eliteShift 3s infinite linear;}
+@keyframes eliteShift{0%{background-position:0%;}100%{background-position:200%;}}
+.xp-nav-pts{font-size:0.56rem;color:var(--blanc-dim);white-space:nowrap;}
+
+.bottom-nav{background:rgba(13,13,13,0.97);padding:8px 14px 18px;display:flex;justify-content:space-around;backdrop-filter:blur(20px);}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:0.35;transition:opacity 0.2s;border:none;background:none;color:var(--blanc);font-family:'DM Sans',sans-serif;}
+.nav-item.active{opacity:1;}
+.nav-item:hover{opacity:0.75;}
+.nav-item .nav-icon{font-size:1.2rem;}
+.nav-item .nav-label{font-size:0.52rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--blanc-dim);}
+.nav-item.active .nav-icon{filter:drop-shadow(0 0 5px rgba(192,25,42,0.6));}
+.nav-item.active .nav-label{color:var(--rouge);}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.page.active>*{animation:fadeUp 0.28s ease forwards;}
+.page.active>*:nth-child(2){animation-delay:0.04s;}
+.page.active>*:nth-child(3){animation-delay:0.08s;}
+.page.active>*:nth-child(4){animation-delay:0.12s;}
+
+/* PROFIL */
+.profile-section{background:var(--noir-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:15px;margin-bottom:10px;}
+.profile-section h3{font-family:'Playfair Display',serif;font-size:0.88rem;font-weight:700;margin-bottom:12px;color:var(--copper-bright);display:flex;align-items:center;gap:7px;}
+.profile-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.profile-field:last-child{margin-bottom:0;}
+.field-label{font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--blanc-dim);}
+.field-input{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:9px 11px;color:var(--blanc);font-family:'DM Sans',sans-serif;font-size:0.82rem;outline:none;transition:border-color 0.2s;width:100%;}
+.field-input:focus{border-color:rgba(192,25,42,0.6);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px;}
+.day-toggle{aspect-ratio:1;border-radius:7px;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--blanc-dim);font-size:0.52rem;font-weight:600;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.day-toggle.active{background:linear-gradient(135deg,var(--bordeaux),var(--rouge));border-color:rgba(192,25,42,0.6);color:var(--blanc);}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px;}
+.theme-chip{padding:8px 6px;border-radius:9px;border:1.5px solid rgba(255,255,255,0.08);cursor:pointer;text-align:center;font-size:0.6rem;transition:all 0.15s;font-family:'DM Sans',sans-serif;}
+.theme-chip.active{border-color:var(--copper);background:rgba(184,115,51,0.12);color:var(--copper-bright);}
+.theme-swatch{height:15px;border-radius:4px;margin:0 auto 4px;width:80%;}
+.save-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--bordeaux),var(--rouge));border:none;border-radius:11px;color:var(--blanc);font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.05em;cursor:pointer;text-transform:uppercase;margin-top:4px;transition:opacity 0.2s;}
+.save-btn:hover{opacity:0.85;}
+
+/* XP PAGE section */
+.xp-card{background:var(--noir-card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:16px;margin-bottom:10px;}
+.xp-season-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:3px;}
+.xp-season-sub{font-size:0.7rem;color:var(--blanc-dim);margin-bottom:14px;}
+.xp-big-bar-bg{height:12px;background:rgba(255,255,255,0.08);border-radius:100px;overflow:hidden;margin-bottom:8px;position:relative;}
+.xp-big-bar-fill{height:100%;border-radius:100px;transition:width 1s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden;}
+.xp-big-bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.25),transparent);animation:shimmer 1.8s infinite;}
+.xp-milestones{display:flex;justify-content:space-between;margin-bottom:16px;}
+.xp-milestone{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:0.58rem;color:var(--blanc-dim);}
+.xp-milestone .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.2);}
+.xp-milestone.reached .dot{background:var(--copper-bright);border-color:var(--copper);}
+.xp-sources{display:flex;flex-direction:column;gap:6px;}
+.xp-source-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:rgba(255,255,255,0.025);border-radius:9px;}
+.xp-source-left{display:flex;align-items:center;gap:8px;}
+.xp-source-icon{font-size:1rem;}
+.xp-source-name{font-size:0.76rem;font-weight:500;}
+.xp-source-detail{font-size:0.62rem;color:var(--blanc-dim);}
+.xp-source-pts{font-size:0.7rem;font-weight:700;color:var(--copper-bright);}
+
+.tiers-list{display:flex;flex-direction:column;gap:7px;}
+.tier-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.025);border-radius:10px;border:1px solid transparent;}
+.tier-row.current-tier{border-color:rgba(184,115,51,0.3);background:rgba(184,115,51,0.06);}
+.tier-medal{font-size:1.3rem;flex-shrink:0;}
+.tier-info{flex:1;}
+.tier-name{font-size:0.8rem;font-weight:700;}
+.tier-range{font-size:0.62rem;color:var(--blanc-dim);}
+.tier-tag{font-size:0.58rem;padding:2px 8px;border-radius:100px;font-weight:600;}
+.tier-tag.current{background:rgba(184,115,51,0.2);color:var(--copper-bright);border:1px solid rgba(184,115,51,0.4);}
+.tier-tag.locked{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.3);border:1px solid rgba(255,255,255,0.08);}
+.tier-tag.done{background:rgba(34,85,34,0.2);color:#6BC46B;border:1px solid rgba(34,85,34,0.4);}
+
+/* ====== MODAL EDITEUR DE SEANCE ====== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#181818;border-radius:22px 22px 0 0;width:100%;max-width:430px;border-top:1px solid rgba(107,28,42,0.4);animation:slideUp 0.3s ease;max-height:88vh;display:flex;flex-direction:column;}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-drag{width:36px;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;margin:10px auto 0;}
+.modal-head{padding:14px 18px 10px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;}
+.modal-sub{font-size:0.68rem;color:var(--blanc-dim);margin-top:2px;}
+.modal-body{flex:1;overflow-y:auto;padding:14px 18px;scrollbar-width:none;}
+.modal-body::-webkit-scrollbar{display:none;}
+.modal-foot{padding:12px 18px 24px;display:flex;gap:8px;border-top:1px solid rgba(255,255,255,0.05);}
+.modal-btn{flex:1;padding:11px;border-radius:11px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.78rem;cursor:pointer;border:none;text-transform:uppercase;letter-spacing:0.04em;}
+.modal-btn.primary{background:linear-gradient(135deg,var(--bordeaux),var(--rouge));color:var(--blanc);}
+.modal-btn.secondary{background:rgba(255,255,255,0.07);color:var(--blanc-dim);}
+
+/* Editor fields */
+.edit-field{margin-bottom:12px;}
+.edit-label{font-size:0.58rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--blanc-dim);margin-bottom:4px;}
+.edit-input{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:9px 12px;color:var(--blanc);font-family:'DM Sans',sans-serif;font-size:0.83rem;outline:none;transition:border-color 0.2s;width:100%;}
+.edit-input:focus{border-color:rgba(192,25,42,0.5);}
+.edit-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.exercises-editor{display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+.ex-edit-row{display:flex;align-items:center;gap:7px;padding:9px 10px;background:rgba(255,255,255,0.03);border-radius:9px;border:1px solid rgba(255,255,255,0.07);}
+.ex-edit-name{flex:1;background:transparent;border:none;color:var(--blanc);font-family:'DM Sans',sans-serif;font-size:0.78rem;outline:none;}
+.ex-edit-detail{width:90px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:4px 7px;color:var(--copper-light);font-family:'DM Sans',sans-serif;font-size:0.68rem;outline:none;}
+.ex-edit-detail:focus{border-color:rgba(192,25,42,0.4);}
+.ex-del-btn{width:20px;height:20px;background:rgba(192,25,42,0.1);border:1px solid rgba(192,25,42,0.2);border-radius:5px;color:rgba(192,25,42,0.7);font-size:0.7rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;}
+.ex-del-btn:hover{background:rgba(192,25,42,0.25);color:var(--blanc);}
+.add-ex-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px;background:rgba(184,115,51,0.07);border:1px dashed rgba(184,115,51,0.3);border-radius:9px;color:var(--copper);font-size:0.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.add-ex-btn:hover{background:rgba(184,115,51,0.14);border-color:rgba(184,115,51,0.5);}
+
+/* ALERT MODAL */
+.alert-modal{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:300;display:none;align-items:center;justify-content:center;padding:20px;}
+.alert-modal.open{display:flex;}
+.alert-box{background:#181818;border-radius:18px;padding:22px;width:100%;max-width:340px;border:1px solid rgba(107,28,42,0.4);text-align:center;}
+.alert-icon{font-size:2rem;margin-bottom:8px;}
+.alert-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px;}
+.alert-sub{font-size:0.74rem;color:var(--blanc-dim);line-height:1.5;margin-bottom:18px;}
+.alert-close{width:100%;padding:11px;background:linear-gradient(135deg,var(--bordeaux),var(--rouge));border:none;border-radius:11px;color:var(--blanc);font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;}
+
+/* TOAST */
+.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%) translateY(-16px);background:var(--bordeaux);border:1px solid rgba(184,115,51,0.4);color:var(--blanc);padding:8px 16px;border-radius:100px;font-size:0.7rem;font-weight:500;z-index:400;opacity:0;transition:all 0.3s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast .xp-gain{color:var(--copper-bright);font-weight:700;}
+
+@media (prefers-color-scheme: light) {
+  html, body { background: #0D0D0D !important; }
+  .main-scroll { background: #0D0D0D; }
+  .bottom-nav-wrap, .bottom-nav, .xp-nav-bar { background: rgba(13,13,13,0.98) !important; }
+  nav { background: linear-gradient(to bottom, rgba(13,13,13,0.99) 70%, transparent) !important; }
+  input, select { background: rgba(255,255,255,0.06) !important; color: #F5EEE6 !important; }
+}
+</style>
+</head>
+<body>
+<div class="stripe-bg"></div>
+
+<div class="main-scroll" id="mainScroll">
+  <nav>
+    <div class="nav-left">
+      <svg class="srfc-crest" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 5 L90 20 L90 70 Q90 100 50 115 Q10 100 10 70 L10 20 Z" fill="#4A1019" stroke="rgba(184,115,51,0.5)" stroke-width="2"/>
+        <path d="M50 15 L82 28 L82 68 Q82 93 50 106 Q18 93 18 68 L18 28 Z" fill="#6B1C2A"/>
+        <rect x="38" y="15" width="8" height="91" fill="rgba(0,0,0,0.2)" rx="1"/>
+        <rect x="54" y="15" width="8" height="91" fill="rgba(0,0,0,0.2)" rx="1"/>
+        <text x="50" y="52" text-anchor="middle" font-size="22" fill="rgba(232,168,85,0.9)">★</text>
+        <text x="50" y="70" text-anchor="middle" font-size="9" fill="rgba(245,238,230,0.7)" font-weight="bold" letter-spacing="1">SRFC</text>
+        <text x="50" y="83" text-anchor="middle" font-size="6.5" fill="rgba(184,115,51,0.7)" letter-spacing="0.5">1901</text>
+      </svg>
+      <div class="nav-logo">
+        <span class="hashtag">#ToutDonner</span>
+        <span>Roazhon · Sport</span>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-date" id="nav-date"></div>
+      <div class="nav-profile-btn" id="navProfileBtn" onclick="showPage('profile',document.querySelector('[data-page=profile]'))">M</div>
+    </div>
+  </nav>
+
+  <!-- ===== HOME ===== -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-badge">Semaine en cours</div>
+      <h1>Bonjour,<em id="heroName">Martin</em></h1>
+      <p class="hero-sub" id="heroSub">3 séances cette semaine · Objectif en bonne voie</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num" id="statSeances">3</div><div class="stat-label">Séances</div></div>
+      <div class="stat-card"><div class="stat-num">6.2</div><div class="stat-label">km courus</div></div>
+      <div class="stat-card"><div class="stat-num" id="statXpHome">340</div><div class="stat-label">XP total</div></div>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="section-title"><div class="icon">📅</div>Cette semaine</div></div>
+      <div class="week-strip" id="weekStrip"></div>
+    </div>
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title"><div class="icon">🏋️</div>Séance du jour</div>
+        <button class="see-all" onclick="showPage('train',document.querySelector('[data-page=train]'))">Tout voir</button>
+      </div>
+      <div class="training-card" id="home-seance-card">
+        <div class="training-header">
+          <div class="training-header-left">
+            <div class="training-day" id="home-seance-name">Force · Haut du corps</div>
+            <div class="training-time" id="home-seance-time">18h00 · 45 min</div>
+          </div>
+          <div class="training-header-right">
+            <div class="training-type type-force">Sans matos</div>
+            <div class="edit-btn" onclick="openEditor('home-seance')" title="Modifier">✏️</div>
+          </div>
+        </div>
+        <div class="exercise-list" id="home-exercise-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="section-title"><div class="icon">🍽️</div>Nutrition</div></div>
+      <div class="cal-tracker">
+        <div class="cal-top">
+          <div><div class="cal-consumed">1 840 kcal</div><div class="cal-target">sur <span id="homeCalTarget">2 400</span> kcal</div></div>
+          <div style="font-size:0.64rem;color:var(--copper-light);">560 restantes</div>
+        </div>
+        <div class="cal-bar-bg"><div class="cal-bar-fill" style="width:76%"></div></div>
+      </div>
+      <div class="meal-row">
+        <div class="meal-card logged" onclick="gainXP(15,'🍽️ Repas loggé')"><div class="meal-time">Petit-déj</div><div class="meal-name">Flocons d'avoine</div><div class="meal-cal">420 kcal · ✓</div></div>
+        <div class="meal-card logged"><div class="meal-time">Déjeuner</div><div class="meal-name">Poulet riz légumes</div><div class="meal-cal">680 kcal · ✓</div></div>
+        <div class="meal-card logged"><div class="meal-time">Collation</div><div class="meal-name">Banane + amandes</div><div class="meal-cal">280 kcal · ✓</div></div>
+        <div class="meal-card" onclick="gainXP(15,'🍽️ Repas loggé')"><div class="meal-time">Dîner</div><div class="meal-name">Non renseigné</div><div class="meal-cal">+ Logger (+15 XP)</div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="section-title"><div class="icon">🛌</div>Récupération</div></div>
+      <div class="recovery-grid">
+        <div class="rec-card" onclick="gainXP(10,'😴 Sommeil validé')"><div class="rec-icon">😴</div><div class="rec-val">7h30</div><div class="rec-label">Sommeil</div><div class="rec-status status-good">+10 XP</div></div>
+        <div class="rec-card" onclick="gainXP(8,'💧 Hydratation OK')"><div class="rec-icon">💧</div><div class="rec-val">1.8L</div><div class="rec-label">Hydration</div><div class="rec-status status-ok">+8 XP</div></div>
+        <div class="rec-card" onclick="gainXP(5,'⚡ Énergie notée')"><div class="rec-icon">⚡</div><div class="rec-val">7/10</div><div class="rec-label">Énergie</div><div class="rec-status status-good">+5 XP</div></div>
+      </div>
+    </div>
+    <div class="roazhon-quote">Roazhon Park · <strong>#ToutDonner</strong> · Allez Rennes</div>
+  </div>
+
+  <!-- ===== COURSE ===== -->
+  <div class="page" id="page-run">
+    <div class="hero">
+      <div class="hero-badge">Programme 8 semaines</div>
+      <h1>Course<em>à pied</em></h1>
+      <p class="hero-sub">Reprendre la course, pas à pas</p>
+    </div>
+    <div class="section">
+      <div class="run-card">
+        <div class="run-title">Séance du jour</div>
+        <div class="run-desc">Course facile · 20 min<br>Allure confortable, tu dois pouvoir parler</div>
+        <button class="run-btn" onclick="gainXP(50,'🏃 Séance course terminée!')">Terminer (+50 XP)</button>
+      </div>
+      <div class="section-header"><div class="section-title"><div class="icon">📋</div>Programme complet</div></div>
+      <div class="program-week">
+        <div class="pw-header"><div class="pw-title">Semaine 1 — Reprise</div><div class="pw-badge">En cours</div></div>
+        <div class="pw-sessions">
+          <div class="session-row"><div class="sess-day">Lun</div><div class="sess-info"><div class="sess-name">Marche + footing</div><div class="sess-detail">5' marche · 10' course · 5' marche</div></div><div class="sess-dur">20'</div></div>
+          <div class="session-row"><div class="sess-day">Mer</div><div class="sess-info"><div class="sess-name">Course facile</div><div class="sess-detail">Allure confortable, rythme stable</div></div><div class="sess-dur">20'</div></div>
+          <div class="session-row"><div class="sess-day">Sam</div><div class="sess-info"><div class="sess-name">Sortie longue tranquille</div><div class="sess-detail">Marche/course selon forme</div></div><div class="sess-dur">30'</div></div>
+        </div>
+      </div>
+      <div class="program-week">
+        <div class="pw-header"><div class="pw-title">Semaine 2 — Consolidation</div><div class="pw-badge" style="color:var(--blanc-dim)">À venir</div></div>
+        <div class="pw-sessions">
+          <div class="session-row"><div class="sess-day">Lun</div><div class="sess-info"><div class="sess-name">Fartlek débutant</div><div class="sess-detail">1' rapide · 2' lent × 5</div></div><div class="sess-dur">25'</div></div>
+          <div class="session-row"><div class="sess-day">Jeu</div><div class="sess-info"><div class="sess-name">Course continue</div><div class="sess-detail">Sans pause, allure facile</div></div><div class="sess-dur">25'</div></div>
+          <div class="session-row"><div class="sess-day">Sam</div><div class="sess-info"><div class="sess-name">Sortie longue</div><div class="sess-detail">Rythme conversation</div></div><div class="sess-dur">35'</div></div>
+        </div>
+      </div>
+      <div class="apple-card" style="margin-top:12px">
+        <div class="apple-header"><div class="apple-icon">📅</div><div><div class="apple-title">Ajouter au Calendrier</div><div class="apple-sub">Exporter vers Apple Calendar</div></div></div>
+        <div class="export-list">
+          <div class="export-row"><div class="export-info"><div class="export-name">Semaine 1 — 3 séances</div><div class="export-detail">Lun · Mer · Sam · 20-30 min</div></div><button class="export-btn" onclick="exportToCalendar('run_week1')">+ Calendrier</button></div>
+          <div class="export-row"><div class="export-info"><div class="export-name">Rappel hebdo course</div><div class="export-detail">Rappel avant chaque sortie</div></div><button class="export-btn reminder-btn" onclick="exportReminder('course')">+ Rappel</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MUSCU ===== -->
+  <div class="page" id="page-train">
+    <div class="hero">
+      <div class="hero-badge">Musculation</div>
+      <h1>Force<em>sans matos</em></h1>
+      <p class="hero-sub">Poids du corps · <span id="trainDaysLabel">3</span> séances / semaine</p>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="section-title"><div class="icon">🔥</div>Haut du corps — Jour A</div></div>
+      <div class="training-card">
+        <div class="training-header">
+          <div class="training-header-left">
+            <div class="training-day" id="seance-A-name">Poitrine &amp; Triceps</div>
+            <div class="training-time" id="seance-A-time">18h00 · 45 min</div>
+          </div>
+          <div class="training-header-right">
+            <div class="training-type type-force">Force</div>
+            <div class="edit-btn" onclick="openEditor('seance-A')" title="Modifier">✏️</div>
+          </div>
+        </div>
+        <div class="exercise-list" id="seance-A-list"></div>
+      </div>
+
+      <div class="section-header"><div class="section-title"><div class="icon">💪</div>Bas du corps — Jour B</div></div>
+      <div class="training-card">
+        <div class="training-header">
+          <div class="training-header-left">
+            <div class="training-day" id="seance-B-name">Jambes &amp; Fessiers</div>
+            <div class="training-time" id="seance-B-time">18h00 · 45 min</div>
+          </div>
+          <div class="training-header-right">
+            <div class="training-type type-force">Force</div>
+            <div class="edit-btn" onclick="openEditor('seance-B')" title="Modifier">✏️</div>
+          </div>
+        </div>
+        <div class="exercise-list" id="seance-B-list"></div>
+      </div>
+
+      <div class="section-header"><div class="section-title"><div class="icon">⚡</div>Full body — Jour C</div></div>
+      <div class="training-card">
+        <div class="training-header">
+          <div class="training-header-left">
+            <div class="training-day" id="seance-C-name">Gainage &amp; Core</div>
+            <div class="training-time" id="seance-C-time">17h30 · 40 min</div>
+          </div>
+          <div class="training-header-right">
+            <div class="training-type type-cardio">Cardio</div>
+            <div class="edit-btn" onclick="openEditor('seance-C')" title="Modifier">✏️</div>
+          </div>
+        </div>
+        <div class="exercise-list" id="seance-C-list"></div>
+      </div>
+      <div class="apple-card" style="margin-top:12px">
+        <div class="apple-header"><div class="apple-icon">⏰</div><div><div class="apple-title">Rappels & Calendrier</div><div class="apple-sub">Planifier tes séances sur iPhone</div></div></div>
+        <div class="export-list">
+          <div class="export-row"><div class="export-info"><div class="export-name">Séance Jour A</div><div class="export-detail">Poitrine & Triceps</div></div><button class="export-btn" onclick="exportToCalendar('train_A')">+ Calendrier</button></div>
+          <div class="export-row"><div class="export-info"><div class="export-name">Rappel hebdomadaire</div><div class="export-detail">Rappel chaque jour d'entraînement</div></div><button class="export-btn reminder-btn" onclick="exportReminder('muscu')">+ Rappel</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NUTRITION ===== -->
+  <div class="page" id="page-nutrition">
+    <div class="hero">
+      <div class="hero-badge">Alimentation</div>
+      <h1>Manger<em>bien</em></h1>
+      <p class="hero-sub">Objectif <span id="nutritionCalTarget">2 400</span> kcal · Adapté à l'entraînement</p>
+    </div>
+    <div class="section">
+      <div class="cal-tracker">
+        <div class="cal-top">
+          <div><div class="cal-consumed">1 840 kcal</div><div class="cal-target">sur <span id="nutCalTarget2">2 400</span> kcal aujourd'hui</div></div>
+          <div style="text-align:right"><div style="font-size:0.64rem;color:var(--copper-light);">560 restantes</div><div style="font-size:0.58rem;color:var(--blanc-dim);margin-top:1px;">76% objectif</div></div>
+        </div>
+        <div class="cal-bar-bg"><div class="cal-bar-fill" style="width:76%"></div></div>
+      </div>
+      <div class="section-header" style="margin-top:8px"><div class="section-title"><div class="icon">📖</div>Journal du jour</div></div>
+      <div class="training-card">
+        <div class="training-header"><div class="training-day">Petit-déjeuner · 7h30</div><div class="training-type type-force">420 kcal</div></div>
+        <div class="exercise-list">
+          <div class="exercise-item done"><div class="ex-main"><div class="ex-name">Flocons d'avoine</div><div class="ex-detail">80g · lait demi-écrémé</div></div><div class="ex-check">✓</div></div>
+          <div class="exercise-item done"><div class="ex-main"><div class="ex-name">Banane</div><div class="ex-detail">1 fruit moyen</div></div><div class="ex-check">✓</div></div>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="training-header"><div class="training-day">Déjeuner · 12h30</div><div class="training-type type-force">680 kcal</div></div>
+        <div class="exercise-list">
+          <div class="exercise-item done"><div class="ex-main"><div class="ex-name">Poulet grillé</div><div class="ex-detail">150g</div></div><div class="ex-check">✓</div></div>
+          <div class="exercise-item done"><div class="ex-main"><div class="ex-name">Riz complet</div><div class="ex-detail">100g cuit</div></div><div class="ex-check">✓</div></div>
+          <div class="exercise-item done"><div class="ex-main"><div class="ex-name">Légumes sautés</div><div class="ex-detail">Courgette · poivron</div></div><div class="ex-check">✓</div></div>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="training-header"><div class="training-day">Dîner · ?</div><div class="training-type type-repos">À renseigner</div></div>
+        <div class="exercise-list"><div class="exercise-item" style="justify-content:center;color:var(--copper);font-size:0.78rem;" onclick="gainXP(15,'🍽️ Dîner loggé')">+ Ajouter un repas (+15 XP)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== XP / SAISON ===== -->
+  <div class="page" id="page-xp">
+    <div class="hero">
+      <div class="hero-badge">Progression</div>
+      <h1>Saison<em id="xpSeasonTitle">Bronze</em></h1>
+      <p class="hero-sub" id="xpSeasonSub">Grimpe dans les rangs · #ToutDonner</p>
+    </div>
+    <div class="section">
+      <div class="xp-card">
+        <div class="xp-season-title" id="xpBigTitle">⬡ Bronze</div>
+        <div class="xp-season-sub" id="xpBigSub">340 / 500 XP pour atteindre Argent</div>
+        <div class="xp-big-bar-bg">
+          <div class="xp-big-bar-fill bronze" id="xpBigFill" style="width:68%"></div>
+        </div>
+        <div class="xp-milestones" id="xpMilestones">
+          <div class="xp-milestone reached"><div class="dot"></div>0</div>
+          <div class="xp-milestone reached"><div class="dot"></div>100</div>
+          <div class="xp-milestone reached"><div class="dot"></div>200</div>
+          <div class="xp-milestone reached"><div class="dot"></div>300</div>
+          <div class="xp-milestone"><div class="dot"></div>500</div>
+          <div class="xp-milestone"><div class="dot"></div>1000</div>
+          <div class="xp-milestone"><div class="dot"></div>2000</div>
+        </div>
+        <div style="font-size:0.7rem;color:var(--blanc-dim);margin-bottom:10px;">Gagne de l'XP en cochant tes exercices, loggant tes repas et validant ta récup :</div>
+        <div class="xp-sources">
+          <div class="xp-source-row"><div class="xp-source-left"><div class="xp-source-icon">🏋️</div><div><div class="xp-source-name">Exercice coché</div><div class="xp-source-detail">Chaque exercise complété</div></div></div><div class="xp-source-pts">+10 XP</div></div>
+          <div class="xp-source-row"><div class="xp-source-left"><div class="xp-source-icon">⚡</div><div><div class="xp-source-name">Séance complète</div><div class="xp-source-detail">100% des exercices cochés</div></div></div><div class="xp-source-pts">+50 XP</div></div>
+          <div class="xp-source-row"><div class="xp-source-left"><div class="xp-source-icon">🏃</div><div><div class="xp-source-name">Séance course</div><div class="xp-source-detail">Sortie terminée</div></div></div><div class="xp-source-pts">+50 XP</div></div>
+          <div class="xp-source-row"><div class="xp-source-left"><div class="xp-source-icon">🍽️</div><div><div class="xp-source-name">Repas loggé</div><div class="xp-source-detail">Par repas renseigné</div></div></div><div class="xp-source-pts">+15 XP</div></div>
+          <div class="xp-source-row"><div class="xp-source-left"><div class="xp-source-icon">😴</div><div><div class="xp-source-name">Sommeil validé</div><div class="xp-source-detail">7h+ de sommeil</div></div></div><div class="xp-source-pts">+10 XP</div></div>
+          <div class="xp-source-row"><div class="xp-source-left"><div class="xp-source-icon">💧</div><div><div class="xp-source-name">Hydratation OK</div><div class="xp-source-detail">Objectif eau atteint</div></div></div><div class="xp-source-pts">+8 XP</div></div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h3>🏅 Les saisons</h3>
+        <div class="tiers-list">
+          <div class="tier-row"><div class="tier-medal">🥉</div><div class="tier-info"><div class="tier-name">Bronze</div><div class="tier-range">0 → 499 XP</div></div><div class="tier-tag done">✓ Dépassé</div></div>
+          <div class="tier-row current-tier"><div class="tier-medal">🥈</div><div class="tier-info"><div class="tier-name">Argent</div><div class="tier-range">500 → 999 XP</div></div><div class="tier-tag current" id="tierTagSilver">En cours</div></div>
+          <div class="tier-row"><div class="tier-medal">🥇</div><div class="tier-info"><div class="tier-name">Or</div><div class="tier-range">1 000 → 1 999 XP</div></div><div class="tier-tag locked" id="tierTagGold">🔒 Verrouillé</div></div>
+          <div class="tier-row"><div class="tier-medal">⬡</div><div class="tier-info"><div class="tier-name" style="color:var(--copper-bright)">Élite · Ultras</div><div class="tier-range">2 000+ XP · Rang ultime</div></div><div class="tier-tag locked" id="tierTagElite">🔒 Verrouillé</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PROFIL ===== -->
+  <div class="page" id="page-profile">
+    <div class="hero">
+      <div class="hero-badge">Profil</div>
+      <h1>Tes<em>réglages</em></h1>
+      <p class="hero-sub">Personnalise l'app à 100%</p>
+    </div>
+    <div class="section">
+      <div class="profile-section">
+        <h3>👤 Identité</h3>
+        <div class="profile-field"><div class="field-label">Prénom</div><input class="field-input" id="inputPrenom" type="text" value="Martin" placeholder="Ton prénom"></div>
+        <div class="field-row">
+          <div class="profile-field"><div class="field-label">Âge</div><input class="field-input" id="inputAge" type="number" value="16"></div>
+          <div class="profile-field"><div class="field-label">Poids (kg)</div><input class="field-input" id="inputPoids" type="number" value="68"></div>
+        </div>
+        <div class="field-row">
+          <div class="profile-field"><div class="field-label">Taille (cm)</div><input class="field-input" id="inputTaille" type="number" value="175"></div>
+          <div class="profile-field"><div class="field-label">Niveau</div><select class="field-input" id="inputNiveau" style="appearance:none"><option>Débutant</option><option selected>Intermédiaire</option><option>Avancé</option></select></div>
+        </div>
+      </div>
+      <div class="profile-section">
+        <h3>🎯 Objectifs</h3>
+        <div class="field-row">
+          <div class="profile-field"><div class="field-label">Calories / jour</div><input class="field-input" id="inputCal" type="number" value="2400"></div>
+          <div class="profile-field"><div class="field-label">Séances / semaine</div><input class="field-input" id="inputSeances" type="number" value="3" min="1" max="7"></div>
+        </div>
+        <div class="profile-field"><div class="field-label">Objectif principal</div><select class="field-input" id="inputObjectif" style="appearance:none"><option>Perte de poids</option><option selected>Remise en forme</option><option>Prise de masse</option><option>Performance</option></select></div>
+      </div>
+      <div class="profile-section">
+        <h3>📅 Jours d'entraînement</h3>
+        <div class="field-label" style="margin-bottom:7px">Choisis tes jours</div>
+        <div class="days-grid">
+          <button class="day-toggle active" data-day="0">Lun</button>
+          <button class="day-toggle" data-day="1">Mar</button>
+          <button class="day-toggle active" data-day="2">Mer</button>
+          <button class="day-toggle" data-day="3">Jeu</button>
+          <button class="day-toggle" data-day="4">Ven</button>
+          <button class="day-toggle active" data-day="5">Sam</button>
+          <button class="day-toggle" data-day="6">Dim</button>
+        </div>
+      </div>
+      <div class="profile-section">
+        <h3>🎨 Thème visuel</h3>
+        <div class="theme-grid">
+          <div class="theme-chip active" data-theme="bordeaux" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#6B1C2A,#C0192A)"></div>Bordeaux</div>
+          <div class="theme-chip" data-theme="noir" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#1a1a1a,#444)"></div>Noir total</div>
+          <div class="theme-chip" data-theme="copper" onclick="selectTheme(this)"><div class="theme-swatch" style="background:linear-gradient(135deg,#B87333,#E8A855)"></div>Cuivre</div>
+        </div>
+      </div>
+      <button class="save-btn" onclick="saveProfile()">Sauvegarder ✓</button>
+      <div class="apple-card" style="margin-top:12px">
+        <div class="apple-header"><div class="apple-icon">📱</div><div><div class="apple-title">Intégrations iPhone</div><div class="apple-sub">Apple Calendrier & Rappels</div></div></div>
+        <div class="export-list">
+          <div class="export-row"><div class="export-info"><div class="export-name">Planning hebdo complet</div><div class="export-detail">Toutes les séances au calendrier</div></div><button class="export-btn" onclick="exportAllCalendar()">+ Calendrier</button></div>
+          <div class="export-row"><div class="export-info"><div class="export-name">Rappel séances</div><div class="export-detail">1h avant chaque entraînement</div></div><button class="export-btn reminder-btn" onclick="exportReminder('all')">+ Rappels</button></div>
+          <div class="export-row"><div class="export-info"><div class="export-name">Rappel nutrition</div><div class="export-detail">Logger les repas aux heures habituelles</div></div><button class="export-btn reminder-btn" onclick="exportReminder('nutrition')">+ Rappels</button></div>
+        </div>
+      </div>
+      <div class="roazhon-quote" style="margin-top:8px">Roazhon · <strong>#ToutDonner</strong> · 1901</div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV avec XP -->
+<div class="bottom-nav-wrap">
+  <div class="xp-nav-bar">
+    <div class="xp-nav-inner">
+      <div class="xp-nav-badge bronze" id="xpNavBadge">🥉 Bronze</div>
+      <div class="xp-nav-track"><div class="xp-nav-fill bronze" id="xpNavFill" style="width:68%"></div></div>
+      <div class="xp-nav-pts" id="xpNavPts">340 / 500 XP</div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <button class="nav-item active" data-page="home" onclick="showPage('home',this)"><span class="nav-icon">🏠</span><span class="nav-label">Accueil</span></button>
+    <button class="nav-item" data-page="run" onclick="showPage('run',this)"><span class="nav-icon">🏃</span><span class="nav-label">Course</span></button>
+    <button class="nav-item" data-page="train" onclick="showPage('train',this)"><span class="nav-icon">🏋️</span><span class="nav-label">Muscu</span></button>
+    <button class="nav-item" data-page="nutrition" onclick="showPage('nutrition',this)"><span class="nav-icon">🍽️</span><span class="nav-label">Nutrition</span></button>
+    <button class="nav-item" data-page="xp" onclick="showPage('xp',this)"><span class="nav-icon">⬡</span><span class="nav-label">Saison</span></button>
+    <button class="nav-item" data-page="profile" onclick="showPage('profile',this)"><span class="nav-icon">⚙️</span><span class="nav-label">Profil</span></button>
+  </div>
+</div>
+
+<!-- MODAL EDITEUR DE SEANCE -->
+<div class="modal-overlay" id="editorModal" onclick="closeEditorOutside(event)">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <div class="modal-head">
+      <div class="modal-title">✏️ Modifier la séance</div>
+      <div class="modal-sub" id="editorSub">Personnalise selon tes besoins</div>
+    </div>
+    <div class="modal-body">
+      <div class="edit-field">
+        <div class="edit-label">Nom de la séance</div>
+        <input class="edit-input" id="editorName" type="text" placeholder="Ex: Haut du corps">
+      </div>
+      <div class="edit-row">
+        <div class="edit-field">
+          <div class="edit-label">Heure de début</div>
+          <input class="edit-input" id="editorHeure" type="time" value="18:00">
+        </div>
+        <div class="edit-field">
+          <div class="edit-label">Durée (min)</div>
+          <input class="edit-input" id="editorDuree" type="number" value="45" min="5" max="180">
+        </div>
+      </div>
+      <div class="edit-field">
+        <div class="edit-label">Exercices</div>
+        <div class="exercises-editor" id="exercisesEditor"></div>
+        <button class="add-ex-btn" onclick="addExerciseRow()" style="margin-top:6px">+ Ajouter un exercice</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="modal-btn secondary" onclick="closeEditor()">Annuler</button>
+      <button class="modal-btn primary" onclick="saveEditor()">Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT LEVELUP -->
+<div class="alert-modal" id="levelUpModal">
+  <div class="alert-box">
+    <div class="alert-icon" id="levelUpIcon">🥈</div>
+    <div class="alert-title" id="levelUpTitle">Nouvelle saison !</div>
+    <div class="alert-sub" id="levelUpSub">Tu as atteint la saison Argent. Continue comme ça !</div>
+    <button class="alert-close" onclick="document.getElementById('levelUpModal').classList.remove('open')">LET'S GO 💪</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<script>
+// ============ DATA ============
+const dayShort=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+const months=['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'];
+const now=new Date();
+
+let xp=340;
+const XP_TIERS=[
+  {name:'Bronze',emoji:'🥉',cls:'bronze',min:0,max:499},
+  {name:'Argent',emoji:'🥈',cls:'silver',min:500,max:999},
+  {name:'Or',emoji:'🥇',cls:'gold',min:1000,max:1999},
+  {name:'Élite · Ultras',emoji:'⬡',cls:'elite',min:2000,max:9999}
+];
+
+// Séances data
+let seances={
+  'home-seance':{name:'Force · Haut du corps',heure:'18:00',duree:45,exercises:[
+    {name:'Pompes larges',detail:'4 × 12 reps',done:true},
+    {name:'Pompes serrées',detail:'3 × 10 reps',done:true},
+    {name:'Dips sur chaise',detail:'3 × 12 reps',done:false},
+    {name:'Planche',detail:'3 × 45 sec',done:false},
+    {name:'Superman',detail:'3 × 15 reps',done:false}
+  ]},
+  'seance-A':{name:'Poitrine & Triceps',heure:'18:00',duree:45,exercises:[
+    {name:'Pompes larges',detail:'4 × 12 · repos 60s',done:false},
+    {name:'Pompes serrées',detail:'3 × 10 · repos 60s',done:false},
+    {name:'Pompes déclinées',detail:'3 × 8 · repos 90s',done:false},
+    {name:'Dips sur chaise',detail:'3 × 12 · repos 60s',done:false}
+  ]},
+  'seance-B':{name:'Jambes & Fessiers',heure:'18:00',duree:45,exercises:[
+    {name:'Squats',detail:'4 × 15 · repos 60s',done:false},
+    {name:'Fentes alternées',detail:'3 × 12 / jambe',done:false},
+    {name:'Pont fessier',detail:'3 × 20 · repos 45s',done:false},
+    {name:'Mollets debout',detail:'4 × 20 · repos 30s',done:false}
+  ]},
+  'seance-C':{name:'Gainage & Core',heure:'17:30',duree:40,exercises:[
+    {name:'Burpees',detail:'4 × 8 · repos 90s',done:false},
+    {name:'Planche',detail:'3 × 45s · repos 45s',done:false},
+    {name:'Mountain climbers',detail:'3 × 30s · repos 30s',done:false},
+    {name:'Crunchs',detail:'3 × 20 · repos 30s',done:false}
+  ]}
+};
+
+let profile={prenom:'Martin',calories:2400,seances:3,trainDays:[0,2,5]};
+let currentEditorId=null;
+
+// ============ INIT ============
+document.getElementById('nav-date').textContent=`${dayShort[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]}`;
+renderAllSeances();
+buildWeekStrip();
+updateXPUI();
+updateProfileBtn();
+
+// ============ NAVIGATION ============
+function showPage(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('mainScroll').scrollTop=0;
+  const nb=document.querySelector(`.nav-item[data-page="${name}"]`);
+  if(nb)nb.classList.add('active');
+}
+
+// ============ RENDER SEANCES ============
+function renderAllSeances(){
+  Object.keys(seances).forEach(id=>renderSeance(id));
+}
+
+function renderSeance(id){
+  const s=seances[id];
+  const listEl=document.getElementById(id+'-list');
+  if(!listEl)return;
+  // update header fields
+  const nameEl=document.getElementById(id+'-name');
+  const timeEl=document.getElementById(id+'-time');
+  if(nameEl)nameEl.textContent=s.name;
+  if(timeEl)timeEl.textContent=`${s.heure} · ${s.duree} min`;
+
+  listEl.innerHTML='';
+  s.exercises.forEach((ex,i)=>{
+    const div=document.createElement('div');
+    div.className='exercise-item'+(ex.done?' done':'');
+    div.innerHTML=`<div class="ex-main"><div class="ex-name">${ex.name}</div><div class="ex-detail">${ex.detail}</div></div><div class="ex-check">${ex.done?'✓':''}</div>`;
+    div.onclick=()=>toggleExercise(id,i,div);
+    listEl.appendChild(div);
+  });
+}
+
+function toggleExercise(seanceId,index,el){
+  const s=seances[seanceId];
+  const wasDone=s.exercises[index].done;
+  s.exercises[index].done=!wasDone;
+  el.classList.toggle('done');
+  el.querySelector('.ex-check').textContent=s.exercises[index].done?'✓':'';
+  if(!wasDone){
+    gainXP(10,'🏋️ Exercice complété');
+    checkSeanceComplete(seanceId);
+  }
+}
+
+function checkSeanceComplete(id){
+  const s=seances[id];
+  if(s.exercises.every(e=>e.done)){
+    setTimeout(()=>gainXP(50,'⚡ Séance complète ! Bonus !'),400);
+  }
+}
+
+// ============ XP SYSTEM ============
+function getCurrentTier(){
+  for(let i=XP_TIERS.length-1;i>=0;i--){
+    if(xp>=XP_TIERS[i].min)return XP_TIERS[i];
+  }
+  return XP_TIERS[0];
+}
+
+function getXPProgress(){
+  const t=getCurrentTier();
+  const next=XP_TIERS.find(tier=>tier.min>xp);
+  if(!next)return{pct:100,current:xp,target:t.max,label:'MAX'};
+  const pct=Math.min(100,((xp-t.min)/(next.min-t.min))*100);
+  return{pct,current:xp,target:next.min,label:next.name};
+}
+
+function gainXP(amount,label){
+  const oldTier=getCurrentTier();
+  xp+=amount;
+  const newTier=getCurrentTier();
+  updateXPUI();
+  showToast(`+${amount} XP · ${label}`);
+  if(newTier.min>oldTier.min){
+    setTimeout(()=>showLevelUp(newTier),600);
+  }
+}
+
+function updateXPUI(){
+  const tier=getCurrentTier();
+  const prog=getXPProgress();
+  const pct=prog.pct.toFixed(1);
+
+  // Nav bar
+  const badge=document.getElementById('xpNavBadge');
+  badge.className='xp-nav-badge '+tier.cls;
+  badge.textContent=tier.emoji+' '+tier.name;
+  const fill=document.getElementById('xpNavFill');
+  fill.className='xp-nav-fill '+tier.cls;
+  fill.style.width=pct+'%';
+  document.getElementById('xpNavPts').textContent=xp+' / '+prog.target+' XP';
+
+  // XP Page
+  const seasonTitle=tier.name==='Élite · Ultras'?'Élite':tier.name;
+  document.getElementById('xpSeasonTitle').textContent=seasonTitle;
+  document.getElementById('xpBigTitle').textContent=tier.emoji+' '+tier.name;
+  document.getElementById('xpBigSub').textContent=xp+' / '+prog.target+' XP pour atteindre '+prog.label;
+  const bigFill=document.getElementById('xpBigFill');
+  bigFill.className='xp-big-bar-fill '+tier.cls;
+  bigFill.style.width=pct+'%';
+
+  // Milestones
+  const milestones=[0,100,200,300,500,1000,2000];
+  const mEls=document.querySelectorAll('.xp-milestone');
+  mEls.forEach((el,i)=>{
+    if(xp>=milestones[i])el.classList.add('reached');
+    else el.classList.remove('reached');
+  });
+
+  // Stats
+  document.getElementById('statXpHome').textContent=xp;
+}
+
+function showLevelUp(tier){
+  document.getElementById('levelUpIcon').textContent=tier.emoji;
+  document.getElementById('levelUpTitle').textContent='Saison '+tier.name+' !';
+  document.getElementById('levelUpSub').textContent='Tu as atteint la saison '+tier.name+'. Allez Rennes, #ToutDonner !';
+  document.getElementById('levelUpModal').classList.add('open');
+}
+
+// ============ EDITOR ============
+function openEditor(id){
+  currentEditorId=id;
+  const s=seances[id];
+  document.getElementById('editorSub').textContent='Séance : '+s.name;
+  document.getElementById('editorName').value=s.name;
+  document.getElementById('editorHeure').value=s.heure;
+  document.getElementById('editorDuree').value=s.duree;
+  renderEditorExercises(s.exercises);
+  document.getElementById('editorModal').classList.add('open');
+}
+
+function renderEditorExercises(exercises){
+  const container=document.getElementById('exercisesEditor');
+  container.innerHTML='';
+  exercises.forEach((ex,i)=>{
+    const row=document.createElement('div');
+    row.className='ex-edit-row';
+    row.innerHTML=`
+      <input class="ex-edit-name" value="${ex.name}" placeholder="Nom de l'exercice">
+      <input class="ex-edit-detail" value="${ex.detail}" placeholder="3×12 · 60s">
+      <button class="ex-del-btn" onclick="removeExerciseRow(this)">✕</button>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function addExerciseRow(){
+  const container=document.getElementById('exercisesEditor');
+  const row=document.createElement('div');
+  row.className='ex-edit-row';
+  row.innerHTML=`
+    <input class="ex-edit-name" value="" placeholder="Nom de l'exercice">
+    <input class="ex-edit-detail" value="" placeholder="3×12 · 60s">
+    <button class="ex-del-btn" onclick="removeExerciseRow(this)">✕</button>
+  `;
+  container.appendChild(row);
+}
+
+function removeExerciseRow(btn){
+  btn.closest('.ex-edit-row').remove();
+}
+
+function saveEditor(){
+  if(!currentEditorId)return;
+  const s=seances[currentEditorId];
+  s.name=document.getElementById('editorName').value||s.name;
+  s.heure=document.getElementById('editorHeure').value||s.heure;
+  s.duree=parseInt(document.getElementById('editorDuree').value)||s.duree;
+  const rows=document.querySelectorAll('#exercisesEditor .ex-edit-row');
+  s.exercises=[...rows].map(row=>({
+    name:row.querySelector('.ex-edit-name').value||'Exercice',
+    detail:row.querySelector('.ex-edit-detail').value||'',
+    done:false
+  }));
+  renderSeance(currentEditorId);
+  closeEditor();
+  showToast('✓ Séance modifiée');
+}
+
+function closeEditor(){
+  document.getElementById('editorModal').classList.remove('open');
+  currentEditorId=null;
+}
+
+function closeEditorOutside(e){
+  if(e.target===document.getElementById('editorModal'))closeEditor();
+}
+
+// ============ WEEK STRIP ============
+function buildWeekStrip(){
+  const strip=document.getElementById('weekStrip');
+  strip.innerHTML='';
+  const monday=new Date(now);
+  monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  for(let i=0;i<7;i++){
+    const d=new Date(monday);
+    d.setDate(monday.getDate()+i);
+    const isToday=d.toDateString()===now.toDateString();
+    const isDone=i<((now.getDay()+6)%7)&&profile.trainDays.includes(i);
+    const chip=document.createElement('div');
+    chip.className='day-chip'+(isToday?' today':'')+(isDone?' done-day':'');
+    chip.innerHTML=`<span class="day-name">${['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i]}</span><span class="day-num">${d.getDate()}</span><span class="day-dot"></span>`;
+    strip.appendChild(chip);
+  }
+}
+
+// ============ PROFILE ============
+function updateProfileBtn(){
+  document.getElementById('navProfileBtn').textContent=profile.prenom.charAt(0).toUpperCase();
+}
+
+document.querySelectorAll('.day-toggle').forEach(btn=>{
+  btn.addEventListener('click',()=>btn.classList.toggle('active'));
+});
+
+function selectTheme(el){
+  document.querySelectorAll('.theme-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function saveProfile(){
+  profile.prenom=document.getElementById('inputPrenom').value||'Toi';
+  profile.calories=parseInt(document.getElementById('inputCal').value)||2400;
+  profile.seances=parseInt(document.getElementById('inputSeances').value)||3;
+  profile.trainDays=[...document.querySelectorAll('.day-toggle.active')].map(b=>parseInt(b.dataset.day));
+  document.getElementById('heroName').textContent=profile.prenom;
+  document.getElementById('homeCalTarget').textContent=profile.calories.toLocaleString('fr');
+  document.getElementById('nutritionCalTarget').textContent=profile.calories.toLocaleString('fr');
+  document.getElementById('nutCalTarget2').textContent=profile.calories.toLocaleString('fr');
+  document.getElementById('trainDaysLabel').textContent=profile.seances;
+  document.getElementById('heroSub').textContent=`${profile.seances} séances cette semaine · Objectif en bonne voie`;
+  updateProfileBtn();
+  buildWeekStrip();
+  showToast('Profil sauvegardé ✓');
+}
+
+// ============ APPLE EXPORT ============
+function formatICSDate(date){return date.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';}
+function createICS(title,desc,start,dur){
+  const end=new Date(start.getTime()+dur*60000);
+  return`BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//ToutDonner//FR\nBEGIN:VEVENT\nUID:${Date.now()}@toutdonner\nDTSTAMP:${formatICSDate(new Date())}\nDTSTART:${formatICSDate(start)}\nDTEND:${formatICSDate(end)}\nSUMMARY:${title}\nDESCRIPTION:${desc}\nEND:VEVENT\nEND:VCALENDAR`;
+}
+function downloadICS(filename,content){
+  const blob=new Blob([content],{type:'text/calendar;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;a.click();
+  URL.revokeObjectURL(url);
+}
+function exportToCalendar(type){
+  const d=new Date();d.setDate(d.getDate()+1);d.setHours(18,0,0,0);
+  let title,desc,dur;
+  if(type==='run_week1'){title='🏃 Course facile — Sem. 1';desc='20 min allure confortable · #ToutDonner Roazhon';dur=25;}
+  else if(type==='train_A'){title='🏋️ Musculation Jour A';desc='Pompes · Dips · Planche · #ToutDonner';dur=45;}
+  else{title='⚡ Séance sport · #ToutDonner';desc='Roazhon · Allez Rennes';dur=40;}
+  downloadICS('seance.ics',createICS(title,desc,d,dur));
+  showToast('📅 Fichier .ics téléchargé');
+}
+function exportAllCalendar(){
+  const days=profile.trainDays.length?profile.trainDays:[0,2,5];
+  const types=['🏋️ Musculation Jour A','🏃 Course facile','⚡ Full body'];
+  let ics='BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//ToutDonner//FR\n';
+  for(let w=0;w<4;w++){
+    days.forEach((dayIdx,i)=>{
+      const d=new Date();
+      const diff=(dayIdx-(d.getDay()+6)%7+7)%7;
+      d.setDate(d.getDate()+diff+w*7);d.setHours(18,0,0,0);
+      const end=new Date(d.getTime()+45*60000);
+      ics+=`BEGIN:VEVENT\nUID:${Date.now()+i+w*10}@toutdonner\nDTSTAMP:${formatICSDate(new Date())}\nDTSTART:${formatICSDate(d)}\nDTEND:${formatICSDate(end)}\nSUMMARY:${types[i%types.length]}\nDESCRIPTION:#ToutDonner · Roazhon\nEND:VEVENT\n`;
+    });
+  }
+  ics+='END:VCALENDAR';
+  downloadICS('planning-sport-4semaines.ics',ics);
+  showToast('📅 Planning 4 semaines exporté !');
+}
+function exportReminder(type){
+  let title,notes,time;
+  if(type==='course'){title='🏃 Séance course — #ToutDonner';notes='Roazhon · Allez Rennes !';time='18:00';}
+  else if(type==='muscu'){title='🏋️ Séance muscu — #ToutDonner';notes='Poids du corps · Sans matos';time='17:30';}
+  else if(type==='nutrition'){title='🍽️ Logger ton repas';notes='N\'oublie pas de renseigner !';time='12:30';}
+  else{title='⚡ Sport aujourd\'hui — #ToutDonner';notes='Roazhon · Allez Rennes';time='17:00';}
+  showToast('⏰ Ouvre ce lien dans Safari iPhone');
+  setTimeout(()=>{window.open(`x-apple-reminderkit://REMCDReminder?title=${encodeURIComponent(title)}&notes=${encodeURIComponent(notes)}`,'_blank');},800);
+}
+
+// ============ TOAST ============
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(r => {
+      console.log('PWA ready ✓');
+    }).catch(e => console.log('SW error:', e));
+  });
+}
+</script>
+</body>
+</html>

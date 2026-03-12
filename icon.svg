@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#0D0D0D"/>
+  <!-- Maillot rayures subtiles -->
+  <rect x="0" y="0" width="512" height="512" rx="110" fill="url(#stripes)" opacity="0.3"/>
+  <defs>
+    <pattern id="stripes" x="0" y="0" width="40" height="512" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="40" height="512" fill="none"/>
+      <rect x="0" y="0" width="20" height="512" fill="#6B1C2A" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <!-- Blason shield -->
+  <path d="M256 60 L380 100 L380 270 Q380 370 256 420 Q132 370 132 270 L132 100 Z" fill="#4A1019" stroke="#B87333" stroke-width="6"/>
+  <path d="M256 80 L362 116 L362 265 Q362 352 256 398 Q150 352 150 265 L150 116 Z" fill="#6B1C2A"/>
+  <!-- Rayures maillot sur le blason -->
+  <rect x="226" y="80" width="22" height="318" fill="rgba(0,0,0,0.25)" rx="2"/>
+  <rect x="264" y="80" width="22" height="318" fill="rgba(0,0,0,0.25)" rx="2"/>
+  <!-- Étoile -->
+  <text x="256" y="230" text-anchor="middle" font-size="80" fill="#E8A855" font-family="serif">★</text>
+  <!-- SRFC -->
+  <text x="256" y="290" text-anchor="middle" font-size="40" fill="rgba(245,238,230,0.85)" font-weight="bold" font-family="sans-serif" letter-spacing="4">SRFC</text>
+  <!-- 1901 -->
+  <text x="256" y="330" text-anchor="middle" font-size="26" fill="rgba(184,115,51,0.8)" font-family="sans-serif" letter-spacing="2">1901</text>
+  <!-- #ToutDonner en bas -->
+  <text x="256" y="478" text-anchor="middle" font-size="28" fill="#C0192A" font-family="sans-serif" font-style="italic" font-weight="bold">#ToutDonner</text>
+</svg>
